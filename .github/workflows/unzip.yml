@@ -1,0 +1,28 @@
+name: Packa upp zip
+on:
+  push:
+    branches: [main]
+    paths: ['*.zip']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packa upp och ta bort zip-filen
+        run: |
+          for f in *.zip; do
+            unzip -o "$f" -x '__MACOSX/*'
+            rm "$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Packa upp zip"
+          git push
+      - name: Uppdatera webbsidan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
