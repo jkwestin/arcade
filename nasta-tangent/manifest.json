@@ -1,0 +1,30 @@
+{
+ "name": "Nästa Tangent – Next Key",
+ "short_name": "Nästa Tangent",
+ "description": "Learn piano on your own piano: the app listens, waits and shows wrong keys in red.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#a3162c",
+ "theme_color": "#a3162c",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "lang": "en"
+}
